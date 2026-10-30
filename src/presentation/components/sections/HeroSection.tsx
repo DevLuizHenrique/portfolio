@@ -1,70 +1,77 @@
-"use client";
-
-import { motion } from "framer-motion";
 import type { PersonalInfo } from "@/domain/entities/PersonalInfo";
+import OsWindow, { type OsProjectEntry } from "../os/OsWindow";
+import RobotBit from "../os/RobotBit";
 
 interface HeroSectionProps {
   readonly info: PersonalInfo;
+  readonly osProjects: readonly OsProjectEntry[];
+  readonly headlineMetric: string;
 }
 
-export default function HeroSection({ info }: HeroSectionProps) {
+export default function HeroSection({ info, osProjects, headlineMetric }: HeroSectionProps) {
+  const github = info.contactChannels.find((c) => c.kind === "github");
+
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center px-6">
-      <div className="max-w-2xl mx-auto">
-        <motion.h1
-          className="text-3xl md:text-5xl font-bold mb-4 text-[var(--foreground)] leading-tight"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.7 }}
-        >
-          {info.name}
-        </motion.h1>
+    <section className="hero" id="inicio" aria-labelledby="inicio-title" tabIndex={-1}>
+      <div className="shell hero-grid">
+        <div>
+          {info.available ? (
+            <div className="eyebrow">
+              <i className="pulse" aria-hidden="true" /> Disponível para oportunidades
+            </div>
+          ) : null}
+          <h1 id="inicio-title">
+            Olá, eu sou o <span className="highlight">{info.firstName}.</span>
+            <br />
+            Da interface
+            <br />
+            à <span className="accent">API.</span> Do código
+            <br />
+            ao produto.
+          </h1>
+          <p className="hero-desc">
+            Sou <strong>{info.role}</strong>, com maior profundidade em React e TypeScript. Trabalho com aplicações web,
+            integrações e arquitetura; também construo soluções de backend com <strong>NestJS e Go</strong> em projetos.
+          </p>
+          <div className="fs-rail">
+            <span className="fs-rail-label" id="main-stack-label">
+              {"// main_stack"}
+            </span>
+            <ul className="fs-rail-tags" aria-labelledby="main-stack-label">
+              {info.mainStack.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="hero-actions">
+            <a className="button primary" href="#case">
+              Ver estudo de caso <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button secondary" href="#experiencia">
+              Minha experiência <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="hero-foot">
+            <span className="mini">⌘ build: fullstack</span>
+            <span className="mini">⌁ {info.location}</span>
+            <span aria-hidden="true">Explore no seu ritmo ↓</span>
+          </div>
+        </div>
 
-        <motion.p
-          className="text-sm md:text-base text-[var(--muted)] mb-4 leading-relaxed"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.7 }}
-        >
-          {`${info.role} com foco em React, Next.js e TypeScript para produtos web com impacto real.`}
-        </motion.p>
-
-        <motion.p
-          className="text-sm text-[var(--dim)] mb-10 leading-relaxed max-w-xl"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.75, duration: 0.7 }}
-        >
-          Experiência em sistemas corporativos, interfaces orientadas a usabilidade e entregas que já geraram mais de 87% de ganho de produtividade.
-        </motion.p>
-
-        <motion.div
-          className="flex flex-wrap gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.5 }}
-        >
-          <a
-            href="/curriculo.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-[var(--accent)] hover:opacity-70 transition-opacity"
-          >
-            Ver currículo ATS
-          </a>
-          <a
-            href="#projects"
-            className="text-xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-          >
-            Projetos
-          </a>
-          <a
-            href="#contact"
-            className="text-xs text-[var(--dim)] hover:text-[var(--muted)] transition-colors"
-          >
-            Contato
-          </a>
-        </motion.div>
+        <div className="os-area">
+          <span className="deco-star" aria-hidden="true">
+            ✳
+          </span>
+          <OsWindow
+            name={info.name}
+            role={info.role}
+            email={info.email}
+            githubHref={github?.href}
+            projects={osProjects}
+            headlineMetric={headlineMetric}
+          />
+          <RobotBit />
+        </div>
       </div>
     </section>
   );

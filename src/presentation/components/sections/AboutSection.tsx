@@ -1,98 +1,83 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import type { PersonalInfo } from "@/domain/entities/PersonalInfo";
-import type { TimelineEvent } from "@/domain/entities/TimelineEvent";
-import SectionTitle from "../shared/SectionTitle";
+import RichText from "../shared/RichText";
+import SectionHead from "../shared/SectionHead";
 
 interface AboutSectionProps {
   readonly info: PersonalInfo;
-  readonly timeline: readonly TimelineEvent[];
 }
 
-export default function AboutSection({ info, timeline }: AboutSectionProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const visible = isInView;
-
+export default function AboutSection({ info }: AboutSectionProps) {
   return (
-    <section id="about" className="py-24 px-6" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <SectionTitle title="Sobre" subtitle="Um pouco sobre mim" />
+    <section className="section" id="sobre" aria-labelledby="sobre-title" tabIndex={-1}>
+      <div className="shell">
+        <SectionHead
+          id="sobre"
+          overline="01 / profile.readme"
+          title={
+            <>
+              Engenharia de software.
+              <br />
+              Visão ponta a ponta.
+            </>
+          }
+          lead="De componentes e experiência do usuário a serviços e APIs: engenharia orientada ao negócio, manutenção e resultados."
+          note="// scroll !== quest"
+        />
 
-        <div className="grid md:grid-cols-2 gap-16">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={visible ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="space-y-4 text-sm leading-relaxed text-[var(--muted)]">
-              {info.bio.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+        <div className="proof-grid">
+          {info.highlights.map((h) => (
+            <article key={h.value} className="proof-card">
+              <span className="proof-icon" aria-hidden="true">
+                {h.icon}
+              </span>
+              <div className="proof-num">{h.value}</div>
+              <p className="proof-desc">{h.description}</p>
+            </article>
+          ))}
+        </div>
 
-            <div className="flex gap-6 mt-8">
-              {info.socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-[var(--dim)] hover:text-[var(--accent)] transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+        <div className="about-grid">
+          <article className="paper-card">
+            <h3>
+              Um pouco sobre mim <span aria-hidden="true">👋</span>
+            </h3>
+            {info.about.map((paragraph) => (
+              <p key={paragraph}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+            <p className="about-caveat">{info.metricsCaveat}</p>
+          </article>
 
-            <div className="flex gap-10 mt-10 pt-8 border-t border-[var(--border)]">
-              {info.stats.map((s) => (
-                <div key={s.label}>
-                  <div className="text-lg font-semibold text-[var(--foreground)]">
-                    {s.value}
-                  </div>
-                  <div
-                    className="text-[10px] text-[var(--dim)] mt-0.5"
-                    style={{ whiteSpace: "pre-line" }}
-                  >
-                    {s.label}
-                  </div>
-                </div>
-              ))}
+          <div className="terminal-box" role="img" aria-label="Terminal: luiz_henrique, full stack engineering com React, TypeScript, JavaScript, Next.js, NestJS e Go. Princípios: clareza acima de complexidade, resultado acima de buzzwords.">
+            <div className="terminal-top" aria-hidden="true">
+              ● ● ●   terminal — developer@lh-os:~
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={visible ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="space-y-6">
-              {timeline.map((item, i) => (
-                <motion.div
-                  key={`${item.year}-${item.title}`}
-                  className="flex gap-5"
-                  initial={{ opacity: 0 }}
-                  animate={visible ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.3, delay: 0.3 + i * 0.06 }}
-                >
-                  <span className="text-[10px] font-mono text-[var(--dim)] pt-1 w-14 shrink-0">
-                    {item.year}
-                  </span>
-                  <div>
-                    <h4 className="text-sm text-[var(--foreground)]">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-[var(--dim)] mt-0.5">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="terminal-content" aria-hidden="true">
+              <div>
+                <span className="cmd">$</span> whoami
+              </div>
+              <div className="value">luiz_henrique</div>
+              <div>
+                <span className="cmd">$</span> cat expertise.txt
+              </div>
+              <div>full stack engineering</div>
+              <div>react • typescript • javascript</div>
+              <div>next.js • nestjs • golang</div>
+              <div>
+                <span className="cmd">$</span> cat principles.md
+              </div>
+              <div className="value">clareza &gt; complexidade</div>
+              <div className="value">resultado &gt; buzzwords</div>
+              <div>
+                <span className="cmd">$</span> uptime
+              </div>
+              <div className="hint">learning continuously...</div>
+              <div>
+                <span className="cmd">$</span> <span className="caret" />
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

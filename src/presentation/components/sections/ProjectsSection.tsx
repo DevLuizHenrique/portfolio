@@ -1,104 +1,64 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import SectionTitle from "../shared/SectionTitle";
 import type { Project } from "@/domain/entities/Project";
-
-function ProjectRow({ project }: { project: Project }) {
-  const content = (
-    <>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
-              {project.title}
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--dim)]">
-              {project.room}
-            </span>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="shrink-0 text-right">
-          <div className="text-[10px] font-mono text-[var(--dim)]">
-            {project.year}
-          </div>
-          <div className="mt-2 text-[10px] uppercase tracking-[0.18em] text-[var(--dim)]">
-            {project.status}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-[var(--border)] px-2.5 py-1 text-[10px] text-[var(--dim)]"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-4 text-[11px] text-[var(--accent)]">
-        {project.href ? project.accessLabel ?? "Ver projeto" : project.accessLabel ?? "Detalhes sob demanda"}
-      </div>
-    </>
-  );
-
-  if (!project.href) {
-    return (
-      <article className="group border-b border-[var(--border)] py-6">
-        {content}
-      </article>
-    );
-  }
-
-  return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block border-b border-[var(--border)] py-6"
-    >
-      {content}
-    </a>
-  );
-}
+import ExternalLink from "../shared/ExternalLink";
+import SectionHead from "../shared/SectionHead";
 
 interface ProjectsSectionProps {
-  readonly featured: readonly Project[];
-  readonly notFeatured: readonly Project[];
+  readonly projects: readonly Project[];
 }
 
-export default function ProjectsSection({
-  featured,
-  notFeatured,
-}: ProjectsSectionProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-
+export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
-    <section id="projects" className="py-24 px-6" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <SectionTitle
-          title="Projetos"
-          subtitle="Trabalhos selecionados"
+    <section className="section" id="projetos" aria-labelledby="projetos-title" tabIndex={-1}>
+      <div className="shell">
+        <SectionHead
+          id="projetos"
+          overline="05 / other.work"
+          title="Outros projetos selecionados."
+          lead="Projetos que atravessam frontend, backend e aplicações desktop — incluindo Next.js, NestJS e Go conforme a solução."
+          note={`${projects.length} projetos ↘`}
         />
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          {[...featured, ...notFeatured].map((p) => (
-            <ProjectRow key={p.id} project={p} />
+        <div className="projects-grid">
+          {projects.map((p) => (
+            <article key={p.id} id={`projeto-${p.id}`} className="project" aria-labelledby={`projeto-${p.id}-title`}>
+              <div className="project-visual" aria-hidden="true">
+                <div className="project-art">
+                  <div className="art-toolbar">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <div className="art-inner">
+                    <span className="art-symbol">{p.glyph}</span>
+                    <div className="art-lines">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="project-body">
+                <div className="project-meta">
+                  {p.category} <span>{p.year}</span>
+                </div>
+                <h3 id={`projeto-${p.id}-title`}>{p.title}</h3>
+                <p>{p.description}</p>
+                <p className="project-technical">Decisão técnica: {p.technicalDecision}</p>
+                <div className="project-bottom">
+                  <span className="pill">{p.stack}</span>
+                  {p.link ? (
+                    <ExternalLink className="view-more" href={p.link.href}>
+                      {p.link.label} <span aria-hidden="true">↗</span>
+                    </ExternalLink>
+                  ) : null}
+                  {p.statusLabel ? <span className="pill">{p.statusLabel}</span> : null}
+                </div>
+              </div>
+            </article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

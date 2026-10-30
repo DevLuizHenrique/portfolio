@@ -1,11 +1,16 @@
-"use client";
+interface FooterProps {
+  readonly name: string;
+}
 
-export default function Footer() {
+export default function Footer({ name }: FooterProps) {
   return (
-    <footer className="py-8 px-6">
-      <div className="max-w-4xl mx-auto">
-        <span suppressHydrationWarning className="text-[10px] text-[var(--dim)]">
-          {new Date().getFullYear()} &middot; Luiz Henrique
+    <footer className="footer">
+      <div className="shell footinner">
+        <span>
+          © {new Date().getFullYear()} {name} · Built with curiosity
+        </span>
+        <span>
+          LH.OS / PORTFOLIO.EXE / <a href="#inicio">voltar ao início ↑</a>
         </span>
       </div>
     </footer>

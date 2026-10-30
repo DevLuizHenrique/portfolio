@@ -1,35 +1,35 @@
+import type { IGetCaseStudy } from "@/domain/usecases/IGetCaseStudy";
+import type { IGetExperience } from "@/domain/usecases/IGetExperience";
 import type { IGetPersonalInfo } from "@/domain/usecases/IGetPersonalInfo";
 import type { IGetProjects } from "@/domain/usecases/IGetProjects";
 import type { IGetSkills } from "@/domain/usecases/IGetSkills";
-import type { IGetTimeline } from "@/domain/usecases/IGetTimeline";
 
+import { GetCaseStudy } from "@/application/usecases/GetCaseStudy";
+import { GetExperience } from "@/application/usecases/GetExperience";
 import { GetPersonalInfo } from "@/application/usecases/GetPersonalInfo";
 import { GetProjects } from "@/application/usecases/GetProjects";
 import { GetSkills } from "@/application/usecases/GetSkills";
-import { GetTimeline } from "@/application/usecases/GetTimeline";
 
+import { StaticCaseStudyRepository } from "../repositories/StaticCaseStudyRepository";
+import { StaticExperienceRepository } from "../repositories/StaticExperienceRepository";
 import { StaticPersonalInfoRepository } from "../repositories/StaticPersonalInfoRepository";
 import { StaticProjectRepository } from "../repositories/StaticProjectRepository";
 import { StaticSkillRepository } from "../repositories/StaticSkillRepository";
-import { StaticTimelineRepository } from "../repositories/StaticTimelineRepository";
 
 export interface AppContainer {
   readonly getPersonalInfo: IGetPersonalInfo;
+  readonly getExperience: IGetExperience;
+  readonly getCaseStudy: IGetCaseStudy;
   readonly getProjects: IGetProjects;
   readonly getSkills: IGetSkills;
-  readonly getTimeline: IGetTimeline;
 }
 
 export function createContainer(): AppContainer {
-  const personalInfoRepo = new StaticPersonalInfoRepository();
-  const projectRepo = new StaticProjectRepository();
-  const skillRepo = new StaticSkillRepository();
-  const timelineRepo = new StaticTimelineRepository();
-
   return {
-    getPersonalInfo: new GetPersonalInfo(personalInfoRepo),
-    getProjects: new GetProjects(projectRepo),
-    getSkills: new GetSkills(skillRepo),
-    getTimeline: new GetTimeline(timelineRepo),
+    getPersonalInfo: new GetPersonalInfo(new StaticPersonalInfoRepository()),
+    getExperience: new GetExperience(new StaticExperienceRepository()),
+    getCaseStudy: new GetCaseStudy(new StaticCaseStudyRepository()),
+    getProjects: new GetProjects(new StaticProjectRepository()),
+    getSkills: new GetSkills(new StaticSkillRepository()),
   };
 }

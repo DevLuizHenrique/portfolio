@@ -1,15 +1,9 @@
-export interface Skill {
-  readonly name: string;
-  readonly level: number;
-  readonly rune: string;
-}
-
 export interface SkillGroup {
-  readonly chamber: string;
-  readonly icon: string;
-  readonly skills: readonly Skill[];
-}
-
-export interface ExtraSkill {
-  readonly name: string;
+  readonly id: string;
+  readonly label: string;
+  readonly title: string;
+  readonly glyph: string;
+  readonly explainer: string;
+  readonly primary: boolean;
+  readonly skills: readonly string[];
 }

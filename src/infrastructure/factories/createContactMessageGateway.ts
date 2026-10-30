@@ -24,3 +24,7 @@ export function createContactMessageGateway(): IContactMessageGateway {
 
   return new UnavailableContactGateway();
 }
+
+export function isContactDeliveryConfigured(): boolean {
+  return !(createContactMessageGateway() instanceof UnavailableContactGateway);
+}
