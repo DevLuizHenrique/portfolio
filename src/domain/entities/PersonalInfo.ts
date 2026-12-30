@@ -19,6 +19,8 @@ export interface PersonalInfo {
   readonly name: string;
   readonly firstName: string;
   readonly role: string;
+  /** Título profissional completo, igual nos currículos e nos metadados. */
+  readonly headline: string;
   readonly location: string;
   readonly available: boolean;
   readonly email: string;

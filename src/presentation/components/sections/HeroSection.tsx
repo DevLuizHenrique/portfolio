@@ -1,14 +1,17 @@
 import type { PersonalInfo } from "@/domain/entities/PersonalInfo";
+import type { Dictionary } from "@/presentation/i18n";
 import OsWindow, { type OsProjectEntry } from "../os/OsWindow";
 import RobotBit from "../os/RobotBit";
+import RichText from "../shared/RichText";
 
 interface HeroSectionProps {
+  readonly t: Dictionary;
   readonly info: PersonalInfo;
   readonly osProjects: readonly OsProjectEntry[];
   readonly headlineMetric: string;
 }
 
-export default function HeroSection({ info, osProjects, headlineMetric }: HeroSectionProps) {
+export default function HeroSection({ t, info, osProjects, headlineMetric }: HeroSectionProps) {
   const github = info.contactChannels.find((c) => c.kind === "github");
 
   return (
@@ -17,21 +20,20 @@ export default function HeroSection({ info, osProjects, headlineMetric }: HeroSe
         <div>
           {info.available ? (
             <div className="eyebrow">
-              <i className="pulse" aria-hidden="true" /> Disponível para oportunidades
+              <i className="pulse" aria-hidden="true" /> {t.hero.available}
             </div>
           ) : null}
           <h1 id="inicio-title">
-            Olá, eu sou o <span className="highlight">{info.firstName}.</span>
+            {t.hero.greeting} <span className="highlight">{info.firstName}.</span>
             <br />
-            Da interface
+            {t.hero.from}
             <br />
-            à <span className="accent">API.</span> Do código
+            {t.hero.to} <span className="accent">{t.hero.api}</span> {t.hero.fromCode}
             <br />
-            ao produto.
+            {t.hero.toProduct}
           </h1>
           <p className="hero-desc">
-            Sou <strong>{info.role}</strong>, com maior profundidade em React e TypeScript. Trabalho com aplicações web,
-            integrações e arquitetura; também construo soluções de backend com <strong>NestJS e Go</strong> em projetos.
+            <RichText text={t.hero.description.replace("{role}", info.role)} />
           </p>
           <div className="fs-rail">
             <span className="fs-rail-label" id="main-stack-label">
@@ -45,16 +47,16 @@ export default function HeroSection({ info, osProjects, headlineMetric }: HeroSe
           </div>
           <div className="hero-actions">
             <a className="button primary" href="#case">
-              Ver estudo de caso <span aria-hidden="true">↗</span>
+              {t.hero.primaryAction} <span aria-hidden="true">↗</span>
             </a>
             <a className="button secondary" href="#experiencia">
-              Minha experiência <span aria-hidden="true">↗</span>
+              {t.hero.secondaryAction} <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div className="hero-foot">
-            <span className="mini">⌘ build: fullstack</span>
+            <span className="mini">⌘ build: react + ts</span>
             <span className="mini">⌁ {info.location}</span>
-            <span aria-hidden="true">Explore no seu ritmo ↓</span>
+            <span aria-hidden="true">{t.hero.explore}</span>
           </div>
         </div>
 
@@ -63,14 +65,15 @@ export default function HeroSection({ info, osProjects, headlineMetric }: HeroSe
             ✳
           </span>
           <OsWindow
+            t={t.os}
+            newTabLabel={t.newTab}
             name={info.name}
-            role={info.role}
             email={info.email}
             githubHref={github?.href}
             projects={osProjects}
             headlineMetric={headlineMetric}
           />
-          <RobotBit />
+          <RobotBit t={t.robot} />
         </div>
       </div>
     </section>

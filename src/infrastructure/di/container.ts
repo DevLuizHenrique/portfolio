@@ -1,3 +1,4 @@
+import type { Locale } from "@/domain/entities/Locale";
 import type { IGetCaseStudy } from "@/domain/usecases/IGetCaseStudy";
 import type { IGetExperience } from "@/domain/usecases/IGetExperience";
 import type { IGetPersonalInfo } from "@/domain/usecases/IGetPersonalInfo";
@@ -24,12 +25,12 @@ export interface AppContainer {
   readonly getSkills: IGetSkills;
 }
 
-export function createContainer(): AppContainer {
+export function createContainer(locale: Locale): AppContainer {
   return {
-    getPersonalInfo: new GetPersonalInfo(new StaticPersonalInfoRepository()),
-    getExperience: new GetExperience(new StaticExperienceRepository()),
-    getCaseStudy: new GetCaseStudy(new StaticCaseStudyRepository()),
-    getProjects: new GetProjects(new StaticProjectRepository()),
-    getSkills: new GetSkills(new StaticSkillRepository()),
+    getPersonalInfo: new GetPersonalInfo(new StaticPersonalInfoRepository(locale)),
+    getExperience: new GetExperience(new StaticExperienceRepository(locale)),
+    getCaseStudy: new GetCaseStudy(new StaticCaseStudyRepository(locale)),
+    getProjects: new GetProjects(new StaticProjectRepository(locale)),
+    getSkills: new GetSkills(new StaticSkillRepository(locale)),
   };
 }

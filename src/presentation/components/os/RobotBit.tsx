@@ -1,24 +1,19 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { Dictionary } from "@/presentation/i18n";
 
-const MESSAGES = [
-  "psst... clique aqui! →",
-  "olá, humano! 👋",
-  "Zero quests obrigatórias. Prometo.",
-  "Pressione Ctrl+K para navegar.",
-  "Feito com código e café ☕",
-  "Minhas skills não são loot boxes.",
-  "Obrigado pela visita!",
-];
+interface RobotBitProps {
+  readonly t: Dictionary["robot"];
+}
 
-export default function RobotBit() {
+export default function RobotBit({ t }: RobotBitProps) {
   const [index, setIndex] = useState(0);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const next = () => {
     // pula a mensagem inicial ao dar a volta
-    setIndex((i) => (i + 1 < MESSAGES.length ? i + 1 : 1));
+    setIndex((i) => (i + 1 < t.messages.length ? i + 1 : 1));
     const el = buttonRef.current;
     if (!el) return;
     el.classList.remove("wiggle");
@@ -29,9 +24,9 @@ export default function RobotBit() {
   return (
     <>
       <div className="robot-label" aria-live="polite">
-        {MESSAGES[index]}
+        {t.messages[index]}
       </div>
-      <button ref={buttonRef} type="button" aria-label="Interagir com o mascote Bit" className="robot" onClick={next}>
+      <button ref={buttonRef} type="button" aria-label={t.label} className="robot" onClick={next}>
         <svg shapeRendering="crispEdges" viewBox="0 0 72 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M30 4h12v7H30zM34 0h4v5h-4zM18 18h36v7H18z" fill="#27251f" />
           <path d="M22 12h28v7H22z" fill="#e79a71" stroke="#27251f" strokeWidth="3" />

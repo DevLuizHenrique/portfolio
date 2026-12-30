@@ -8,6 +8,8 @@ export interface Project {
   readonly title: string;
   readonly category: string;
   readonly year: string;
+  /** Selo curto exibido na lista do mini OS. */
+  readonly badge: string;
   readonly glyph: string;
   readonly description: string;
   readonly technicalDecision: string;

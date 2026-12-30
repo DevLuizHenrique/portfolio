@@ -1,7 +1,15 @@
+import type { Locale } from "@/domain/entities/Locale";
+import type { Dictionary } from "@/presentation/i18n";
 import { SECTIONS } from "@/presentation/lib/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
 import SearchButton from "./SearchButton";
 
-export default function Header() {
+interface HeaderProps {
+  readonly t: Dictionary;
+  readonly locale: Locale;
+}
+
+export default function Header({ t, locale }: HeaderProps) {
   return (
     <>
       <div className="topstrip" aria-hidden="true">
@@ -10,19 +18,20 @@ export default function Header() {
       </div>
       <header className="header">
         <div className="shell nav">
-          <a className="logo" href="#inicio" aria-label="LH.OS — voltar ao início">
+          <a className="logo" href="#inicio" aria-label={t.header.home}>
             <b>LH</b>.OS<small>v4.0</small>
           </a>
-          <nav aria-label="Navegação principal" className="navlinks">
+          <nav aria-label={t.header.nav} className="navlinks">
             {SECTIONS.filter((s) => s.id !== "inicio").map((s) => (
               <a key={s.id} href={`#${s.id}`}>
-                {s.label}
+                {t.sections[s.id].label}
               </a>
             ))}
           </nav>
-          <SearchButton />
+          <SearchButton t={t.search} />
+          <LanguageSwitcher locale={locale} label={t.header.language} />
           <a className="nav-cta" href="#case">
-            Ver case principal <span aria-hidden="true">↗</span>
+            {t.header.cta} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </header>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ContactChannel } from "@/domain/entities/PersonalInfo";
+import type { Dictionary } from "@/presentation/i18n";
 import { OPEN_PALETTE_EVENT } from "@/presentation/lib/palette";
 import { SECTIONS, scrollToSection } from "@/presentation/lib/navigation";
 
@@ -14,16 +15,19 @@ interface PaletteItem {
 }
 
 interface CommandPaletteProps {
+  readonly t: Dictionary["palette"];
+  readonly sections: Dictionary["sections"];
+  readonly lang: string;
   readonly links: readonly ContactChannel[];
 }
 
-const normalize = (value: string) =>
+const normalize = (value: string, lang: string) =>
   value
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .toLocaleLowerCase("pt-BR");
+    .toLocaleLowerCase(lang);
 
-export default function CommandPalette({ links }: CommandPaletteProps) {
+export default function CommandPalette({ t, sections, lang, links }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -34,9 +38,9 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
   const items: PaletteItem[] = [
     ...SECTIONS.map((s) => ({
       id: `section-${s.id}`,
-      label: s.paletteLabel,
+      label: sections[s.id].paletteLabel,
       glyph: s.glyph,
-      hint: "seção",
+      hint: t.sectionHint,
       run: () => scrollToSection(s.id),
     })),
     ...links
@@ -45,22 +49,22 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
         id: `link-${l.kind}`,
         label: l.label,
         glyph: l.icon,
-        hint: "abre em nova aba ↗",
+        hint: t.linkHint,
         run: () => window.open(l.href, "_blank", "noopener,noreferrer"),
       })),
     ...links
       .filter((l) => l.kind === "email")
       .map((l) => ({
         id: "copy-email",
-        label: `Copiar e-mail (${l.value})`,
+        label: `${t.copyEmail} (${l.value})`,
         glyph: "⧉",
-        hint: "área de transferência",
+        hint: t.copyHint,
         run: () => void navigator.clipboard?.writeText(l.value),
       })),
   ];
 
-  const q = normalize(query.trim());
-  const hits = items.filter((it) => normalize(it.label).includes(q));
+  const q = normalize(query.trim(), lang);
+  const hits = items.filter((it) => normalize(it.label, lang).includes(q));
   const active = Math.min(selected, Math.max(hits.length - 1, 0));
 
   const show = useCallback(() => {
@@ -135,7 +139,7 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
 
   return (
     <div className="palette" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="palette-panel" role="dialog" aria-modal="true" aria-label="Busca rápida">
+      <div className="palette-panel" role="dialog" aria-modal="true" aria-label={t.dialog}>
         <div className="palette-bar">
           <span aria-hidden="true">⌕</span>
           <input
@@ -143,7 +147,7 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
             type="text"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Ir para uma seção ou link..."
+            placeholder={t.placeholder}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -155,11 +159,11 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={hits[active] ? `${listId}-${hits[active].id}` : undefined}
-            aria-label="Buscar no portfólio"
+            aria-label={t.input}
           />
         </div>
         {hits.length ? (
-          <ul className="palette-results" id={listId} role="listbox" aria-label="Resultados">
+          <ul className="palette-results" id={listId} role="listbox" aria-label={t.results}>
             {hits.map((it, i) => (
               <li
                 key={it.id}
@@ -180,11 +184,11 @@ export default function CommandPalette({ links }: CommandPaletteProps) {
           </ul>
         ) : (
           <div className="palette-empty" role="status" id={listId}>
-            Nenhum resultado encontrado.
+            {t.empty}
           </div>
         )}
         <div className="palette-bottom" aria-hidden="true">
-          ↑ ↓ navegar • enter abrir • esc fechar
+          {t.keys}
         </div>
       </div>
     </div>

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import type { ContactMessage, ContactResult } from "@/domain/entities/ContactMessage";
+import type { ContactErrorCode, ContactMessage, ContactResult } from "@/domain/entities/ContactMessage";
 
 type FormState = "idle" | "sending" | "success" | "error";
 
 export function useContactForm() {
   const [state, setState] = useState<FormState>("idle");
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<ContactErrorCode>();
 
   const send = useCallback(
     async (message: ContactMessage) => {
@@ -26,14 +26,14 @@ export function useContactForm() {
 
         if (!response.ok || !result.success) {
           setState("error");
-          setError(result.error ?? "Não foi possível enviar sua mensagem agora.");
+          setError(result.code ?? "delivery_failed");
           return;
         }
 
         setState("success");
       } catch {
         setState("error");
-        setError("Não foi possível enviar sua mensagem agora.");
+        setError("delivery_failed");
       }
     },
     [],

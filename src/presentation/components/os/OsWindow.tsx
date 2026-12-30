@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import type { Dictionary } from "@/presentation/i18n";
 import ExternalLink from "../shared/ExternalLink";
+import Lines from "../shared/Lines";
 
 export interface OsProjectEntry {
   readonly title: string;
@@ -10,8 +12,9 @@ export interface OsProjectEntry {
 }
 
 interface OsWindowProps {
+  readonly t: Dictionary["os"];
+  readonly newTabLabel: string;
   readonly name: string;
-  readonly role: string;
   readonly email: string;
   readonly githubHref?: string;
   readonly projects: readonly OsProjectEntry[];
@@ -29,7 +32,7 @@ type AppId = (typeof APPS)[number]["id"];
 
 const fileOf = (id: AppId) => APPS.find((a) => a.id === id)!.file;
 
-export default function OsWindow({ name, role, email, githubHref, projects, headlineMetric }: OsWindowProps) {
+export default function OsWindow({ t, newTabLabel, name, email, githubHref, projects, headlineMetric }: OsWindowProps) {
   const [active, setActive] = useState<AppId>("sobre");
   // abas abertas no editor: cada app aberto pela barra lateral entra aqui, como em uma IDE
   const [openTabs, setOpenTabs] = useState<AppId[]>(["sobre"]);
@@ -66,7 +69,7 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
   };
 
   return (
-    <div className="window os-window" role="group" aria-label="Mini sistema operacional interativo">
+    <div className="window os-window" role="group" aria-label={t.window}>
       <div className="window-top">
         <div aria-hidden="true" className="win-dots">
           <i />
@@ -79,7 +82,7 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
         </span>
       </div>
       <div className="os-body">
-        <div className="os-sidebar" role="tablist" aria-label="Aplicativos" aria-orientation="vertical" onKeyDown={onSidebarKey}>
+        <div className="os-sidebar" role="tablist" aria-label={t.apps} aria-orientation="vertical" onKeyDown={onSidebarKey}>
           {APPS.map((app) => (
             <button
               key={app.id}
@@ -127,48 +130,45 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
               <b>02</b>     name: <span className="str">&apos;{name.split(" ").slice(0, 2).join(" ")}&apos;</span>,
             </div>
             <div className="code-line" aria-hidden="true">
-              <b>03</b>     role: <span className="str">&apos;{role.replace("Desenvolvedor ", "")}&apos;</span>,
+              <b>03</b>     role: <span className="str">&apos;{t.role}&apos;</span>,
             </div>
             <div className="code-line" aria-hidden="true">
               <b>04</b>   {"}"}
             </div>
             <h2 className="os-heading">
-              Frontend + backend.
-              <br />
-              Um mesmo produto.
+              <Lines text={t.aboutTitle} />
             </h2>
-            <p className="os-copy">
-              Desenvolvo aplicações web de ponta a ponta: interfaces, integração de dados, APIs e decisões técnicas
-              orientadas ao produto.
-            </p>
+            <p className="os-copy">{t.aboutCopy}</p>
             <div className="os-statrow">
               <span className="os-chip green">{headlineMetric}</span>
-              <span className="os-chip">React · Next.js</span>
-              <span className="os-chip">NestJS · Go</span>
+              {t.aboutChips.map((chip) => (
+                <span key={chip} className="os-chip">
+                  {chip}
+                </span>
+              ))}
             </div>
           </div>
 
           <div className="pane" id="os-pane-stack" role="tabpanel" aria-labelledby="os-tab-stack" hidden={active !== "stack"}>
             <div className="code-line" aria-hidden="true">
-              <b>01</b>   {"// packages instalados"}
+              <b>01</b>   {t.stackComment}
             </div>
-            <h2 className="os-heading">Ferramentas, do client ao server.</h2>
-            <p className="os-copy">
-              Minha base principal está no ecossistema React/TypeScript. No backend, trabalho com APIs e projetos usando
-              NestJS, Node.js e Go.
-            </p>
+            <h2 className="os-heading">{t.stackTitle}</h2>
+            <p className="os-copy">{t.stackCopy}</p>
             <div className="os-statrow">
-              <span className="os-chip green">React · TypeScript</span>
-              <span className="os-chip">JavaScript</span>
-              <span className="os-chip">Next.js</span>
-              <span className="os-chip green">NestJS</span>
-              <span className="os-chip">Node.js</span>
-              <span className="os-chip">Go · projetos</span>
-              <span className="os-chip">PostgreSQL</span>
-              <span className="os-chip">REST APIs</span>
+              {t.specialtyChips.map((chip) => (
+                <span key={chip} className="os-chip green">
+                  {chip}
+                </span>
+              ))}
+              {t.projectChips.map((chip) => (
+                <span key={chip} className="os-chip">
+                  {chip}
+                </span>
+              ))}
             </div>
             <p className="pane-link">
-              → <a href="#stack">ver stack completa</a>
+              → <a href="#stack">{t.stackLink}</a>
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
             <div className="code-line" aria-hidden="true">
               <b>01</b>   ls ~/work/projects/
             </div>
-            <h2 className="os-heading">Projetos em destaque.</h2>
+            <h2 className="os-heading">{t.projectsTitle}</h2>
             <ul className="project-list-mini">
               {projects.map((p) => (
                 <li key={p.title}>
@@ -187,7 +187,7 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
               ))}
             </ul>
             <p className="pane-link">
-              → <a href="#case">ver estudo de caso e projetos</a>
+              → <a href="#case">{t.projectsLink}</a>
             </p>
           </div>
 
@@ -195,28 +195,28 @@ export default function OsWindow({ name, role, email, githubHref, projects, head
             <div className="code-line" aria-hidden="true">
               <b>01</b>   ping luiz@workspace
             </div>
-            <h2 className="os-heading">Vamos construir algo?</h2>
-            <p className="os-copy">Estou aberto a conversas sobre tecnologia, produtos, projetos e oportunidades.</p>
+            <h2 className="os-heading">{t.contactTitle}</h2>
+            <p className="os-copy">{t.contactCopy}</p>
             <div className="os-statrow">
               <a className="os-chip green" href={`mailto:${email}`}>
-                ✉ Enviar e-mail ↗
+                ✉ {t.sendEmail} ↗
               </a>
               {githubHref ? (
-                <ExternalLink className="os-chip" href={githubHref}>
+                <ExternalLink className="os-chip" href={githubHref} newTabLabel={newTabLabel}>
                   ⌘ GitHub ↗
                 </ExternalLink>
               ) : null}
             </div>
             <p className="pane-link">
-              → <a href="#contato">outras formas de contato</a>
+              → <a href="#contato">{t.contactLink}</a>
             </p>
           </div>
         </div>
       </div>
       <div className="os-footer">
-        <span>● {APPS.length} apps disponíveis</span>
+        <span>● {APPS.length} {t.appsAvailable}</span>
         <span>
-          microinterações <strong>ativadas</strong>
+          {t.microinteractions} <strong>{t.enabled}</strong>
         </span>
       </div>
     </div>

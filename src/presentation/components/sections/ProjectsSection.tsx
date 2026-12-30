@@ -1,21 +1,23 @@
 import type { Project } from "@/domain/entities/Project";
+import type { Dictionary } from "@/presentation/i18n";
 import ExternalLink from "../shared/ExternalLink";
 import SectionHead from "../shared/SectionHead";
 
 interface ProjectsSectionProps {
+  readonly t: Dictionary;
   readonly projects: readonly Project[];
 }
 
-export default function ProjectsSection({ projects }: ProjectsSectionProps) {
+export default function ProjectsSection({ t, projects }: ProjectsSectionProps) {
   return (
     <section className="section" id="projetos" aria-labelledby="projetos-title" tabIndex={-1}>
       <div className="shell">
         <SectionHead
           id="projetos"
           overline="05 / other.work"
-          title="Outros projetos selecionados."
-          lead="Projetos que atravessam frontend, backend e aplicações desktop — incluindo Next.js, NestJS e Go conforme a solução."
-          note={`${projects.length} projetos ↘`}
+          title={t.projects.title}
+          lead={t.projects.lead}
+          note={`${projects.length} ${t.projects.count} ↘`}
         />
 
         <div className="projects-grid">
@@ -45,15 +47,15 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 </div>
                 <h3 id={`projeto-${p.id}-title`}>{p.title}</h3>
                 <p>{p.description}</p>
-                <p className="project-technical">Decisão técnica: {p.technicalDecision}</p>
+                <p className="project-technical">{t.projects.decision} {p.technicalDecision}</p>
                 <div className="project-bottom">
                   <span className="pill">{p.stack}</span>
+                  {p.statusLabel ? <span className="pill">{p.statusLabel}</span> : null}
                   {p.link ? (
-                    <ExternalLink className="view-more" href={p.link.href}>
+                    <ExternalLink className="view-more" href={p.link.href} newTabLabel={t.newTab}>
                       {p.link.label} <span aria-hidden="true">↗</span>
                     </ExternalLink>
                   ) : null}
-                  {p.statusLabel ? <span className="pill">{p.statusLabel}</span> : null}
                 </div>
               </div>
             </article>

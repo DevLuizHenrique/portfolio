@@ -1,19 +1,21 @@
 import type { SkillGroup } from "@/domain/entities/Skill";
+import type { Dictionary } from "@/presentation/i18n";
 import SectionHead from "../shared/SectionHead";
 
 interface StackSectionProps {
+  readonly t: Dictionary;
   readonly groups: readonly SkillGroup[];
 }
 
-export default function StackSection({ groups }: StackSectionProps) {
+export default function StackSection({ t, groups }: StackSectionProps) {
   return (
     <section className="section alt" id="stack" aria-labelledby="stack-title" tabIndex={-1}>
       <div className="shell">
         <SectionHead
           id="stack"
           overline="03 / stack.manifest"
-          title="Uma stack. Várias camadas."
-          lead="Tecnologias que uso para criar aplicações completas, com transparência sobre especialidades e experiência prática."
+          title={t.stack.title}
+          lead={t.stack.lead}
         />
 
         <div className="tech-grid">
@@ -35,10 +37,7 @@ export default function StackSection({ groups }: StackSectionProps) {
           ))}
         </div>
 
-        <p className="stack-disclosure">
-          Foco profissional mais forte em React e TypeScript. NestJS e Go também integram meus projetos e estudos, com
-          trajetórias de experiência diferentes.
-        </p>
+        <p className="stack-disclosure">{t.stack.disclosure}</p>
       </div>
     </section>
   );

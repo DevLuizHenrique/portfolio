@@ -1,26 +1,22 @@
 import type { CaseStudy } from "@/domain/entities/CaseStudy";
+import type { Dictionary } from "@/presentation/i18n";
 import ExternalLink from "../shared/ExternalLink";
 import SectionHead from "../shared/SectionHead";
 
 interface CaseStudySectionProps {
+  readonly t: Dictionary;
   readonly study: CaseStudy;
 }
 
-export default function CaseStudySection({ study }: CaseStudySectionProps) {
+export default function CaseStudySection({ t, study }: CaseStudySectionProps) {
   return (
     <section className="section featured-section" id="case" aria-labelledby="case-title" tabIndex={-1}>
       <div className="shell">
         <SectionHead
           id="case"
           overline="04 / featured.case"
-          title={
-            <>
-              Um projeto. Problemas reais.
-              <br />
-              Resultados concretos.
-            </>
-          }
-          lead="Estudo de caso corporativo: decisões de engenharia, integração com APIs e melhoria de processos."
+          title={t.caseStudy.title}
+          lead={t.caseStudy.lead}
           note="case-study / 001 ↘"
         />
 
@@ -42,7 +38,7 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
               </h3>
               <p>{study.summary}</p>
             </div>
-            <div className="case-illustration" role="img" aria-label="Ilustração conceitual de validação de formulários, não é uma captura do sistema real">
+            <div className="case-illustration" role="img" aria-label={t.caseStudy.illustration}>
               <div className="case-sim-top" aria-hidden="true">
                 <span>☷</span>
                 <span>aih-validator.ts</span>
@@ -56,8 +52,8 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
                   <i />
                 </div>
                 <div className="case-sim-right">
-                  <div className="case-sim-title">Validação de dados</div>
-                  {["Campo obrigatório", "Regra de consistência", "Fluxo de edição"].map((rule) => (
+                  <div className="case-sim-title">{t.caseStudy.simTitle}</div>
+                  {t.caseStudy.simRules.map((rule) => (
                     <div key={rule} className="sim-row">
                       <span />
                       <b>{rule}</b>
@@ -68,12 +64,12 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
                 </div>
               </div>
               <div className="case-sim-footer" aria-hidden="true">
-                visualização conceitual · sem dados de pacientes
+                {t.caseStudy.simFooter}
               </div>
             </div>
           </div>
 
-          <dl className="case-metrics" aria-label="Resultados aproximados">
+          <dl className="case-metrics" aria-label={t.caseStudy.results}>
             {study.metrics.map((m) => (
               <div key={m.description}>
                 <dt className="case-number-desc">
@@ -83,7 +79,7 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
                 <dd className="case-number">
                   {m.before ? (
                     <>
-                      {m.before} <small aria-label="para">→</small> {m.after}
+                      {m.before} <small aria-label={t.caseStudy.to}>→</small> {m.after}
                     </>
                   ) : (
                     m.after
@@ -108,7 +104,7 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
             <div className="engineering-notes">
               <div className="notes-header">
                 <span>▣ engineering-notes/</span>
-                <span aria-hidden="true">LER DETALHES ↓</span>
+                <span aria-hidden="true">{t.caseStudy.notesHint}</span>
               </div>
               {study.notes.map((n) => (
                 <details key={n.title}>
@@ -123,23 +119,23 @@ export default function CaseStudySection({ study }: CaseStudySectionProps) {
           </div>
 
           <div className="case-footer">
-            <ul aria-label="Tecnologias do projeto">
-              {study.tags.map((t) => (
-                <li key={t} className="pill">
-                  {t}
+            <ul aria-label={t.caseStudy.technologies}>
+              {study.tags.map((tag) => (
+                <li key={tag} className="pill">
+                  {tag}
                 </li>
               ))}
             </ul>
             {study.href ? (
-              <ExternalLink className="case-link" href={study.href}>
-                {study.linkLabel ?? "Ver projeto"} <span aria-hidden="true">↗</span>
+              <ExternalLink className="case-link" href={study.href} newTabLabel={t.newTab}>
+                {study.linkLabel ?? t.caseStudy.fallbackLink} <span aria-hidden="true">↗</span>
               </ExternalLink>
             ) : null}
           </div>
         </article>
 
         <p className="metrics-disclaimer">
-          <strong>Sobre as métricas:</strong> {study.metricsDisclaimer}
+          <strong>{t.caseStudy.disclaimerLabel}</strong> {study.metricsDisclaimer}
         </p>
       </div>
     </section>

@@ -1,19 +1,21 @@
 import type { Experience } from "@/domain/entities/Experience";
+import type { Dictionary } from "@/presentation/i18n";
 import SectionHead from "../shared/SectionHead";
 
 interface ExperienceSectionProps {
+  readonly t: Dictionary;
   readonly items: readonly Experience[];
 }
 
-export default function ExperienceSection({ items }: ExperienceSectionProps) {
+export default function ExperienceSection({ t, items }: ExperienceSectionProps) {
   return (
     <section className="section timeline-section" id="experiencia" aria-labelledby="experiencia-title" tabIndex={-1}>
       <div className="shell">
         <SectionHead
           id="experiencia"
           overline="02 / changelog.career"
-          title="Minha trajetória, versão por versão."
-          lead="Mais autonomia, decisões técnicas e responsabilidade por sistemas utilizados em produção."
+          title={t.experience.title}
+          lead={t.experience.lead}
           note="history --professional ↘"
         />
 
@@ -28,7 +30,7 @@ export default function ExperienceSection({ items }: ExperienceSectionProps) {
                 <h3>{item.title}</h3>
                 <p className="career-company">{item.company}</p>
                 <p>{item.description}</p>
-                <ul className="career-tags" aria-label="Competências">
+                <ul className="career-tags" aria-label={t.experience.skills}>
                   {item.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
@@ -37,22 +39,21 @@ export default function ExperienceSection({ items }: ExperienceSectionProps) {
             ))}
           </ol>
 
-          <aside className="career-side" aria-label="Evolução técnica">
+          <aside className="career-side" aria-label={t.experience.sideTitle}>
             <div className="note-top" aria-hidden="true">
-              <span>README / carreira</span>
+              <span>{t.experience.sideFile}</span>
               <span>v2.x</span>
             </div>
             <div className="career-side-content">
               <div className="mono note-glyph" aria-hidden="true">
                 ↗
               </div>
-              <h3>Evolução técnica</h3>
-              <p>
-                Minha experiência profissional consolidou a engenharia de interfaces e a compreensão de regras de
-                negócio. Em projetos próprios, ampliei a atuação para serviços, APIs e persistência com NestJS e Go.
-              </p>
+              <h3>{t.experience.sideTitle}</h3>
+              {t.experience.sideBody.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               <a className="inline-action" href="#case">
-                Veja isso na prática <span aria-hidden="true">↗</span>
+                {t.experience.sideLink} <span aria-hidden="true">↗</span>
               </a>
             </div>
           </aside>

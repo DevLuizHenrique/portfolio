@@ -1,20 +1,22 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { Dictionary } from "@/presentation/i18n";
 import { useContactForm } from "@/presentation/hooks/useContactForm";
 
 interface ContactFormProps {
+  readonly t: Dictionary["form"];
   readonly fallbackEmail: string;
 }
 
-export default function ContactForm({ fallbackEmail }: ContactFormProps) {
+export default function ContactForm({ t, fallbackEmail }: ContactFormProps) {
   const { state, error, send } = useContactForm();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   if (state === "success") {
     return (
       <p className="form-feedback success" role="status">
-        ✓ Mensagem enviada. Respondo em breve!
+        {t.success}
       </p>
     );
   }
@@ -27,7 +29,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
   return (
     <form className="contact-form" onSubmit={onSubmit}>
       <label>
-        nome
+        {t.name}
         <input
           name="name"
           autoComplete="name"
@@ -37,7 +39,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         />
       </label>
       <label>
-        e-mail
+        {t.email}
         <input
           name="email"
           type="email"
@@ -48,7 +50,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         />
       </label>
       <label>
-        mensagem
+        {t.message}
         <textarea
           name="message"
           required
@@ -59,11 +61,11 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       </label>
       {error ? (
         <p className="form-feedback error" role="alert">
-          {error} Se preferir, escreva para <a href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.
+          {t.errors[error]} {t.alternative} <a href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.
         </p>
       ) : null}
       <button type="submit" className="button primary" disabled={state === "sending"}>
-        {state === "sending" ? "Enviando..." : "Enviar mensagem"} <span aria-hidden="true">↗</span>
+        {state === "sending" ? t.sending : t.submit} <span aria-hidden="true">↗</span>
       </button>
     </form>
   );

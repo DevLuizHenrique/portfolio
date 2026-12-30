@@ -1,26 +1,22 @@
 import type { PersonalInfo } from "@/domain/entities/PersonalInfo";
+import type { Dictionary } from "@/presentation/i18n";
 import RichText from "../shared/RichText";
 import SectionHead from "../shared/SectionHead";
 
 interface AboutSectionProps {
+  readonly t: Dictionary;
   readonly info: PersonalInfo;
 }
 
-export default function AboutSection({ info }: AboutSectionProps) {
+export default function AboutSection({ t, info }: AboutSectionProps) {
   return (
     <section className="section" id="sobre" aria-labelledby="sobre-title" tabIndex={-1}>
       <div className="shell">
         <SectionHead
           id="sobre"
           overline="01 / profile.readme"
-          title={
-            <>
-              Engenharia de software.
-              <br />
-              Visão ponta a ponta.
-            </>
-          }
-          lead="De componentes e experiência do usuário a serviços e APIs: engenharia orientada ao negócio, manutenção e resultados."
+          title={t.about.title}
+          lead={t.about.lead}
           note="// scroll !== quest"
         />
 
@@ -39,7 +35,7 @@ export default function AboutSection({ info }: AboutSectionProps) {
         <div className="about-grid">
           <article className="paper-card">
             <h3>
-              Um pouco sobre mim <span aria-hidden="true">👋</span>
+              {t.about.cardTitle} <span aria-hidden="true">👋</span>
             </h3>
             {info.about.map((paragraph) => (
               <p key={paragraph}>
@@ -49,7 +45,7 @@ export default function AboutSection({ info }: AboutSectionProps) {
             <p className="about-caveat">{info.metricsCaveat}</p>
           </article>
 
-          <div className="terminal-box" role="img" aria-label="Terminal: luiz_henrique, full stack engineering com React, TypeScript, JavaScript, Next.js, NestJS e Go. Princípios: clareza acima de complexidade, resultado acima de buzzwords.">
+          <div className="terminal-box" role="img" aria-label={t.about.terminalLabel}>
             <div className="terminal-top" aria-hidden="true">
               ● ● ●   terminal — developer@lh-os:~
             </div>
@@ -61,14 +57,18 @@ export default function AboutSection({ info }: AboutSectionProps) {
               <div>
                 <span className="cmd">$</span> cat expertise.txt
               </div>
-              <div>full stack engineering</div>
-              <div>react • typescript • javascript</div>
-              <div>next.js • nestjs • golang</div>
+              {t.about.terminalSpecialty.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+              <div className="hint">{t.about.terminalProjects}</div>
               <div>
                 <span className="cmd">$</span> cat principles.md
               </div>
-              <div className="value">clareza &gt; complexidade</div>
-              <div className="value">resultado &gt; buzzwords</div>
+              {t.about.terminalPrinciples.map((line) => (
+                <div key={line} className="value">
+                  {line}
+                </div>
+              ))}
               <div>
                 <span className="cmd">$</span> uptime
               </div>
